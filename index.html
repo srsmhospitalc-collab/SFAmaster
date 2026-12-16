@@ -2,49 +2,80 @@
 <html>
 <head>
 <style>
-  body{background:#ffeef5; display:flex; justify-content:center; align-items:center; height:100vh;}
+  body{background:#0f0f1a; display:flex; justify-content:center; align-items:center; height:100vh; margin:0;}
+  .card{background:#1a1a2e; padding:20px; border-radius:25px; box-shadow:0 0 40px #7b2ff7;}
 </style>
 </head>
 <body>
+<div class="card">
+<svg width="320" height="420" viewBox="0 0 320 420">
+  <defs>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7b2ff7"/>
+      <stop offset="100%" stop-color="#00d2ff"/>
+    </linearGradient>
+    <linearGradient id="eye" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#7b2ff7"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff0e0"/>
+      <stop offset="100%" stop-color="#ffcfb0"/>
+    </linearGradient>
+  </defs>
 
-<svg width="300" height="380" viewBox="0 0 300 380">
-  <!-- Baal peeche -->
-  <path d="M30 180 Q30 20 150 20 Q270 20 270 180 Q270 200 260 180 L240 80 L220 160 L190 60 L160 150 L130 50 L100 160 L70 70 L50 180 Z" fill="#2b2b2b"/>
+  <!-- Neck + Shirt -->
+  <path d="M125 360 L125 330 Q160 350 195 330 L195 360 Z" fill="#ffcfb0"/>
+  <path d="M60 420 L120 360 L200 360 L260 420 Z" fill="#222244"/>
+  <path d="M120 360 L160 410 L200 360" fill="#7b2ff7"/>
 
   <!-- Face -->
-  <path d="M50 150 Q50 320 150 340 Q250 320 250 150 L250 120 L50 120 Z" fill="#ffe0c8"/>
+  <path d="M60 160 Q60 340 160 365 Q260 340 260 160 L260 130 L60 130 Z" fill="url(#skin)"/>
 
-  <!-- Aankh Left -->
-  <ellipse cx="105" cy="200" rx="28" ry="34" fill="white"/>
-  <ellipse cx="105" cy="205" rx="20" ry="26" fill="#3a86ff"/>
-  <circle cx="105" cy="205" r="10" fill="black"/>
-  <circle cx="112" cy="195" r="6" fill="white"/>
-  <circle cx="100" cy="215" r="3" fill="white"/>
+  <!-- Ear -->
+  <circle cx="62" cy="230" r="18" fill="#ffcfb0"/>
+  <circle cx="258" cy="230" r="18" fill="#ffcfb0"/>
+  <circle cx="258" cy="235" r="6" fill="#00d2ff"/>
 
-  <!-- Aankh Right -->
-  <ellipse cx="195" cy="200" rx="28" ry="34" fill="white"/>
-  <ellipse cx="195" cy="205" rx="20" ry="26" fill="#3a86ff"/>
-  <circle cx="195" cy="205" r="10" fill="black"/>
-  <circle cx="202" cy="195" r="6" fill="white"/>
-  <circle cx="190" cy="215" r="3" fill="white"/>
+  <!-- Eyes - Stylish -->
+  <!-- Left -->
+  <path d="M75 210 Q110 180 148 210 Q110 235 75 210" fill="white"/>
+  <ellipse cx="112" cy="208" rx="18" ry="20" fill="url(#eye)"/>
+  <circle cx="112" cy="208" r="9" fill="black"/>
+  <circle cx="118" cy="200" r="5" fill="white"/>
+  <circle cx="106" cy="218" r="2.5" fill="white"/>
+  <path d="M70 205 Q110 175 150 205" stroke="black" stroke-width="5" fill="none" stroke-linecap="round"/>
 
-  <!-- Eyebrow -->
-  <path d="M75 160 Q105 145 135 160" stroke="#2b2b2b" stroke-width="4" fill="none"/>
-  <path d="M165 160 Q195 145 225 160" stroke="#2b2b2b" stroke-width="4" fill="none"/>
+  <!-- Right -->
+  <path d="M172 210 Q207 180 245 210 Q207 235 172 210" fill="white"/>
+  <ellipse cx="208" cy="208" rx="18" ry="20" fill="url(#eye)"/>
+  <circle cx="208" cy="208" r="9" fill="black"/>
+  <circle cx="214" cy="200" r="5" fill="white"/>
+  <circle cx="196" cy="218" r="2.5" fill="white"/>
+  <path d="M170 205 Q210 175 250 205" stroke="black" stroke-width="5" fill="none" stroke-linecap="round"/>
 
-  <!-- Naak -->
-  <path d="M150 230 Q148 245 150 248" stroke="#e8a07a" stroke-width="2" fill="none"/>
+  <!-- Eyebrow stylish -->
+  <path d="M78 175 Q112 155 145 172" stroke="#222" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M175 172 Q208 155 242 175" stroke="#222" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+  <!-- Nose + Mouth -->
+  <path d="M160 250 Q158 265 162 268" stroke="#e8a07a" stroke-width="2" fill="none"/>
+  <path d="M138 300 Q160 315 182 300" stroke="#222" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M138 300 Q160 312 182 300 Q160 320 138 300" fill="#ff5a5a"/>
 
   <!-- Blush -->
-  <ellipse cx="80" cy="260" rx="15" ry="8" fill="#ff9a9a" opacity="0.7"/>
-  <ellipse cx="220" cy="260" rx="15" ry="8" fill="#ff9a9a" opacity="0.7"/>
+  <ellipse cx="88" cy="270" rx="16" ry="7" fill="#ff8a8a" opacity="0.6"/>
+  <ellipse cx="232" cy="270" rx="16" ry="7" fill="#ff8a8a" opacity="0.6"/>
 
-  <!-- Muh -->
-  <path d="M130 280 Q150 295 170 280" stroke="#d94f4f" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- STYLISH HAIR -->
+  <path d="M35 200 Q20 30 160 15 Q300 30 285 200 Q270 120 250 110 Q260 180 235 150 Q240 80 190 90 Q200 140 170 110 Q160 50 135 110 Q110 140 120 85 Q70 85 85 150 Q60 180 50 120 Q35 150 35 200" fill="url(#hair)"/>
+  <!-- Hair shine -->
+  <path d="M70 80 Q110 30 170 40 Q110 55 85 100 Q70 95 70 80" fill="white" opacity="0.35"/>
+  <path d="M210 55 Q250 60 260 95 Q235 70 210 55" fill="white" opacity="0.25"/>
 
-  <!-- Baal aage -->
-  <path d="M40 140 Q60 40 150 35 Q240 40 260 140 Q240 80 210 70 Q220 110 200 90 Q180 50 150 90 Q120 50 100 90 Q80 110 90 70 Q60 80 40 140" fill="#2b2b2b"/>
+  <!-- Front spikes -->
+  <path d="M55 150 L85 90 L105 140 L140 70 L165 135 L195 75 L215 140 L245 85 L255 155 Q200 120 160 125 Q100 125 55 150" fill="url(#hair)"/>
 </svg>
-
+</div>
 </body>
 </html>
