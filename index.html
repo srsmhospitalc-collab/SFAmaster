@@ -1,78 +1,40 @@
-<!DOCTYPE html>
-<html>
-<head>
-<style>
-  body{margin:0; background:#050510; display:flex; justify-content:center; align-items:center; height:100vh; font-family:sans-serif;}
-  .box{position:relative; width:360px; height:520px; background:radial-gradient(circle at 50% 20%, #1a1a4a, #050510 70%); border-radius:20px; overflow:hidden; box-shadow:0 0 60px #3a86ff;}
-  .glow{position:absolute; width:300px; height:300px; background:radial-gradient(circle, rgba(58,134,255,.6), transparent); top:-50px; left:30px; filter:blur(20px);}
-</style>
-</head>
-<body>
-<div class="box"><div class="glow"></div>
+# Pehle ye install kar le - Colab me ek baar chalana hai
+!pip install gTTS pydub
 
-<svg width="360" height="520" viewBox="0 0 360 520">
-  <defs>
-    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#a8c8ff"/>
-    </linearGradient>
-    <linearGradient id="eye" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#00e5ff"/>
-      <stop offset="100%" stop-color="#0055ff"/>
-    </linearGradient>
-  </defs>
+from gtts import gTTS
+from pydub import AudioSegment
+from pydub.generators import Sine
+import time
 
-  <!-- Neck + Jacket -->
-  <path d="M120 420 L120 520 L240 520 L240 420 Q180 450 120 420" fill="#0a0a1a"/>
-  <path d="M95 520 L130 400 L180 450 L230 400 L265 520 Z" fill="#111126"/>
-  <path d="M130 400 L180 460 L230 400 L230 440 L180 500 L130 440 Z" fill="#1e1e3a"/>
+# 1. Teri line - mithi awaaz me
+line = "Tu mera na sahi, to kisi aur ka hi sahi"
+print("Awaaz ban rahi hai...")
 
-  <!-- Face -->
-  <path d="M80 190 Q80 380 180 400 Q280 380 280 190 L280 160 L80 160 Z" fill="#ffe3c4"/>
+# 'hi' = Hindi, slow = False matlab normal speed, pyari lagegi
+tts = gTTS(text=line, lang='hi', slow=False)
+tts.save("awaaz.mp3")
 
-  <!-- Ears -->
-  <ellipse cx="78" cy="260" rx="12" ry="22" fill="#ffe3c4"/>
-  <ellipse cx="282" cy="260" rx="12" ry="22" fill="#ffe3c4"/>
+# 2. Peeche halki surili dhun banana - Piano jaisa
+# Sa Re Ga Ma Pa ke notes - is line ke liye
+notes = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 440.00]
+# C5, D5, E5, G5, E5, D5, C5, A4
 
-  <!-- GOJO WHITE HAIR - Spiky Cinematic -->
-  <path d="M60 220 Q40 40 180 25 Q320 40 300 220 Q295 150 270 110 Q290 190 260 140 Q275 210 240 150 Q250 230 210 160 Q210 230 180 140 Q170 220 135 150 Q130 230 95 155 Q95 220 70 150 Q70 200 60 220 Z" fill="url(#hair)"/>
-  <path d="M100 80 Q180 20 260 80 Q220 50 180 65 Q140 50 100 80" fill="white" opacity="0.9"/>
+music = AudioSegment.silent(duration=0)
+for freq in notes:
+    tone = Sine(freq).to_audio_segment(duration=550).apply_gain(-18)
+    # Thoda fade taaki surila lage
+    tone = tone.fade_in(100).fade_out(100)
+    music += tone
 
-  <!-- Eyebrows - Confident -->
-  <path d="M105 225 Q140 210 172 225" stroke="white" stroke-width="6" fill="none" stroke-linecap="round"/>
-  <path d="M188 225 Q220 210 255 225" stroke="white" stroke-width="6" fill="none" stroke-linecap="round"/>
+music = music * 2  # Thoda lamba kar diya
+music.export("dhun.mp3", format="mp3")
 
-  <!-- SIX EYES - Gojo Blue Eyes -->
-  <!-- Left -->
-  <ellipse cx="133" cy="270" rx="32" ry="30" fill="white"/>
-  <ellipse cx="133" cy="272" rx="24" ry="24" fill="url(#eye)"/>
-  <circle cx="133" cy="272" r="9" fill="#001a4d"/>
-  <circle cx="141" cy="263" r="6" fill="white"/>
-  <circle cx="125" cy="282" r="3" fill="white" opacity="0.9"/>
-  <!-- Right -->
-  <ellipse cx="227" cy="270" rx="32" ry="30" fill="white"/>
-  <ellipse cx="227" cy="272" rx="24" ry="24" fill="url(#eye)"/>
-  <circle cx="227" cy="272" r="9" fill="#001a4d"/>
-  <circle cx="235" cy="263" r="6" fill="white"/>
-  <circle cx="219" cy="282" r="3" fill="white" opacity="0.9"/>
+# 3. Dono ko mix karna - Awaaz aage, dhun peeche
+awaaz = AudioSegment.from_mp3("awaaz.mp3")
+dhun = AudioSegment.from_mp3("dhun.mp3") - 12  # Dhun halki rakhi hai
 
-  <!-- Eye Glow -->
-  <ellipse cx="133" cy="272" rx="38" ry="34" fill="none" stroke="#00e5ff" stroke-width="1.5" opacity="0.6"/>
-  <ellipse cx="227" cy="272" rx="38" ry="34" fill="none" stroke="#00e5ff" stroke-width="1.5" opacity="0.6"/>
+# Dono ko ek saath milaya
+final = awaaz.overlay(dhun, loop=True)
+final.export("tu_mera_na_sahi_final.mp3", format="mp3")
 
-  <!-- Nose Shadow -->
-  <path d="M180 290 Q178 315 180 320" stroke="#e8a87a" stroke-width="2" fill="none"/>
-
-  <!-- Smirk - Gojo Smile -->
-  <path d="M145 340 Q180 360 215 340" stroke="#c94f4f" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <path d="M145 340 Q180 355 215 340 Q180 368 145 340" fill="#ff6b6b" opacity="0.3"/>
-
-  <!-- Cinematic Light on Face -->
-  <path d="M80 190 Q80 300 120 360 L110 200 Z" fill="white" opacity="0.12"/>
-</svg>
-
-<div style="position:absolute; bottom:12px; width:100%; text-align:center; color:white; letter-spacing:4px; font-weight:900; text-shadow:0 0 15px #00e5ff;">SATORU • GOJO</div>
-
-</div>
-</body>
-</html>
+print("Ho gaya bhai! 'tu_mera_na_sahi_final.mp3' download kar le")
